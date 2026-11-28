@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="3xl:tw-text-[18px] 4xl:tw-text-[24px]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact | ASU Medical Centre</title>
+  <!-- Bootstrap 5 (components, grid, forms, modal) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Tailwind (utility classes, all prefixed tw-) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw-config.js"></script>
+</head>
+<body data-page="contact" class="tw-bg-white">
+
+<main class="tw-bg-[#f8f9fa] tw-pb-14">
+  <div data-page-title="Contact Us" data-text="Questions, feedback or need directions? We would love to hear from you."></div>
+  <div class="tw-mx-auto tw-w-full tw-max-w-[82rem] 3xl:tw-max-w-[100rem] tw-px-4 sm:tw-px-6 tw-pt-4">
+    <div class="tw-mx-auto tw-max-w-[62rem] 3xl:tw-max-w-[75rem] tw-overflow-hidden tw-rounded-xl tw-bg-white tw-shadow-[0_4px_24px_rgba(0,0,0,.08)]">
+      <div class="row g-0">
+        <div class="col-12 col-lg-5 tw-bg-[#f0f4ff] tw-p-6 sm:tw-p-8 lg:tw-border-r lg:tw-border-[#e0e7ff]">
+          <h2 class="tw-mb-6 tw-text-2xl tw-font-semibold tw-text-[#2563eb]">Contact Information</h2>
+          
+          <div class="tw-mb-5 tw-flex tw-items-center tw-gap-4">
+            <span class="tw-flex tw-h-11 tw-w-11 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-bg-[#2563eb] tw-text-xl tw-text-white tw-shadow"><i class="fas fa-map-marker-alt"></i></span>
+            <div class="tw-min-w-0 tw-break-words"><strong>Location:</strong><div>ASU Medical Centre, <span data-site-location></span></div></div>
+          </div>
+          
+          <div class="tw-mb-5 tw-flex tw-items-center tw-gap-4">
+            <span class="tw-flex tw-h-11 tw-w-11 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-bg-[#2563eb] tw-text-xl tw-text-white tw-shadow"><i class="fas fa-phone"></i></span>
+            <div class="tw-min-w-0 tw-break-words"><strong>Phone:</strong><div><a class="tw-text-inherit tw-no-underline hover:tw-underline" data-site-phone></a></div></div>
+          </div>
+          
+          <div class="tw-mb-5 tw-flex tw-items-center tw-gap-4">
+            <span class="tw-flex tw-h-11 tw-w-11 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-bg-[#2563eb] tw-text-xl tw-text-white tw-shadow"><i class="fas fa-envelope"></i></span>
+            <div class="tw-min-w-0 tw-break-words"><strong>Email:</strong><div><a class="tw-text-inherit tw-no-underline hover:tw-underline tw-break-all" data-site-email></a></div></div>
+          </div>
+          
+          <div class="tw-mb-5 tw-flex tw-items-center tw-gap-4">
+            <span class="tw-flex tw-h-11 tw-w-11 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-bg-red-600 tw-text-xl tw-text-white tw-shadow"><i class="fas fa-truck-medical"></i></span>
+            <div class="tw-min-w-0 tw-break-words"><strong>Ambulance / Emergency:</strong><div><a class="tw-font-bold tw-text-red-700 tw-no-underline hover:tw-underline" data-call-ambulance><span data-ambulance-number></span></a></div></div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-7 tw-p-6 sm:tw-p-8">
+          <h2 class="tw-mb-6 tw-text-2xl tw-font-semibold tw-text-[#2563eb]">Send Us a Message</h2>
+          <div id="msgOk" class="alert alert-success d-none tw-mb-4 tw-text-center" role="status">Thank you! Your message has been sent. We will get back to you soon.</div>
+          <form id="contactForm" data-asu-form>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="cname">Your Name <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="cname" name="cname" required ></div>
+              <div class="col-md-6"><label class="form-label" for="cemail">Your Email <span class="tw-text-red-600">*</span></label><input type="email" class="form-control" id="cemail" name="cemail" required ></div>
+              <div class="col-12"><label class="form-label" for="subject">Subject <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="subject" name="subject" required ></div>
+              <div class="col-12"><label class="form-label" for="message">Message <span class="tw-text-red-600">*</span></label><textarea class="form-control" id="message" name="message" rows="6" placeholder="" required></textarea></div>
+              <div class="col-12"><button type="submit" class="tw-w-full tw-rounded-md tw-border-0 tw-bg-[#2563eb] tw-py-3 tw-text-lg tw-font-semibold tw-text-white tw-transition-colors hover:tw-bg-[#1742a0]">Send Message</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="tw-mx-auto tw-mt-8 tw-max-w-[62rem] 3xl:tw-max-w-[75rem] tw-overflow-hidden tw-rounded-xl tw-shadow">
+      <iframe title="Map of Zaria, Kaduna State" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="tw-block tw-h-64 sm:tw-h-80 tw-w-full tw-border-0"
+        src="https://www.google.com/maps?q=Zaria%2C%20Kaduna%20State%2C%20Nigeria&amp;output=embed"></iframe>
+    </div>
+  </div>
+</main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+  document.querySelectorAll('[data-site-location]').forEach(e => e.textContent = SITE.location);
+  document.querySelectorAll('[data-site-phone]').forEach(e => { e.textContent = SITE.phoneDisplay; e.href = 'tel:' + SITE.phone; });
+  document.querySelectorAll('[data-site-email]').forEach(e => { e.textContent = SITE.email; e.href = 'mailto:' + SITE.email; });
+  document.querySelectorAll('[data-ambulance-number]').forEach(e => e.textContent = SITE.ambulanceDisplay);
+  document.querySelectorAll('[data-call-ambulance]').forEach(e => e.href = 'tel:' + SITE.ambulancePhone);
+  const s = param('subject'); if (s) document.getElementById('subject').value = s;
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault(); e.target.reset();
+    const m = document.getElementById('msgOk'); m.classList.remove('d-none'); m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
+</body>
+</html>

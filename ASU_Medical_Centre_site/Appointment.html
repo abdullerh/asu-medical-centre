@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="3xl:tw-text-[18px] 4xl:tw-text-[24px]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Make an Appointment | ASU Medical Centre</title>
+  <!-- Bootstrap 5 (components, grid, forms, modal) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Tailwind (utility classes, all prefixed tw-) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw-config.js"></script>
+</head>
+<body data-page="appointment" class="tw-bg-white">
+
+<main class="tw-bg-asu-soft tw-pb-14">
+  <div data-page-title="Make an Appointment" data-text="Book a visit with one of our departments quickly and easily. No long lines, no pushing."></div>
+  <div class="tw-mx-auto tw-w-full tw-max-w-[46rem] 3xl:tw-max-w-[58rem] tw-px-3 sm:tw-px-6">
+    <div class="alert alert-danger tw-flex tw-items-start tw-gap-3 tw-rounded-lg" role="alert">
+      <i class="fa-solid fa-triangle-exclamation tw-mt-1"></i>
+      <div><strong>Is this an emergency?</strong> Do not wait for an appointment. Call <a class="alert-link" data-call-ambulance><span data-ambulance-number></span></a> or tap the red Emergency button.</div>
+    </div>
+    <div class="tw-rounded-xl tw-bg-white tw-p-4 sm:tw-p-8 tw-shadow-[0_2px_8px_rgba(0,0,0,.08)]">
+      <h2 class="tw-mb-4 tw-text-2xl tw-font-bold tw-text-asu-deep">Patient Appointment Form</h2>
+      <div id="successMsg" class="alert alert-success d-none tw-mb-4 tw-text-center" role="status">Form submitted successfully! We will contact you soon.</div>
+      <form id="appointmentForm" data-asu-form autocomplete="off">
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label" for="forWhom">Appointment for <span class="tw-text-red-600">*</span></label><select class="form-select" id="forWhom" name="forWhom" required ><option value="">Select</option><option>Self</option><option>Other</option></select></div>
+          <div class="col-12"><label class="form-label" for="name">Patient's Name <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="name" name="name" required ></div>
+          <div class="col-md-6"><label class="form-label" for="age">Patient's Age <span class="tw-text-red-600">*</span></label><input type="number" class="form-control" id="age" name="age" required min="0" max="130"></div>
+          <div class="col-md-6"><label class="form-label" for="sex">Patient's Sex <span class="tw-text-red-600">*</span></label><select class="form-select" id="sex" name="sex" required ><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="col-md-6"><label class="form-label" for="phone">Phone Number <span class="tw-text-red-600">*</span></label><input type="tel" class="form-control" id="phone" name="phone" required inputmode="tel" pattern="\+?[0-9]{10,15}" title="10 to 15 digits, optionally starting with +"></div>
+          <div class="col-md-6"><label class="form-label" for="email">Email Address</label><input type="email" class="form-control" id="email" name="email" ><div class="form-text">Optional, but recommended.</div></div>
+
+          <fieldset id="otherGroup" class="col-12 d-none" disabled>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="relation">Parent, Child or Other <span class="tw-text-red-600">*</span></label><select class="form-select" id="relation" name="relation" required ><option value="">Select</option><option>Parent</option><option>Child</option><option>Other</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="marital">Single or Married <span class="tw-text-red-600">*</span></label><select class="form-select" id="marital" name="marital" required ><option value="">Select</option><option>Single</option><option>Married</option></select></div>
+              <div id="spouseGroup" class="col-md-6 d-none"><label class="form-label" for="spouse">Husband or Wife <span class="tw-text-red-600">*</span></label><select class="form-select" id="spouse" name="spouse" disabled><option value="">Select</option><option>Husband</option><option>Wife</option></select></div>
+            </div>
+          </fieldset>
+          <fieldset id="relativeGroup" class="col-12 d-none" disabled>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="relativeName">Relative's Name <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="relativeName" name="relativeName" required ></div>
+              <div class="col-md-6"><label class="form-label" for="relationship">Relationship <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="relationship" name="relationship" required ></div>
+              <div class="col-md-6"><label class="form-label" for="relativePhone">Relative's Phone Number <span class="tw-text-red-600">*</span></label><input type="tel" class="form-control" id="relativePhone" name="relativePhone" required inputmode="tel" pattern="\+?[0-9]{10,15}" title="10 to 15 digits, optionally starting with +"></div>
+              <div class="col-md-6"><label class="form-label" for="relativeEmail">Relative's Email Address</label><input type="email" class="form-control" id="relativeEmail" name="relativeEmail" ><div class="form-text">Optional, but recommended.</div></div>
+            </div>
+          </fieldset>
+
+          <div class="col-md-6"><label class="form-label" for="department">Department</label><select class="form-select" id="department" name="department" ><option value="">Select Department</option></select></div>
+          <div class="col-md-6"><label class="form-label" for="date">Preferred Date</label><input type="date" class="form-control" id="date" name="date" ><div class="form-text">The hospital will check whether this date works, depending on your case and department.</div></div>
+          <div class="col-12"><label class="form-label" for="description">Describe what you are feeling</label><textarea class="form-control" id="description" name="description" rows="4" placeholder="Describe your symptoms or condition..."></textarea></div>
+          <div class="col-12 form-text tw-mt-0">Optional, but recommended, especially for chronic illnesses.</div>
+          <div class="col-12 tw-flex tw-flex-wrap tw-items-center tw-gap-3 tw-pt-2">
+            <button type="button" class="tw-max-w-full tw-rounded-full tw-border-0 tw-bg-slate-500 tw-px-7 tw-py-3 tw-font-semibold tw-text-white tw-transition-colors hover:tw-bg-slate-700" onclick="history.back()">Go Back</button>
+            <button type="submit" class="tw-max-w-full tw-rounded-full tw-border-0 tw-bg-asu-accent tw-px-7 tw-py-3 tw-font-semibold tw-text-white tw-transition-colors hover:tw-bg-asu-deep">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+  const $ = (id) => document.getElementById(id);
+  fillDepartmentSelect($('department'));
+  const want = param('department'); if (want) { const o = [...$('department').options].find(o => o.text === want); if (o) $('department').value = o.value; }
+  $('date').min = new Date().toISOString().slice(0, 10);
+  const grp = (id, on) => { const el = $(id); el.classList.toggle('d-none', !on); if (el.tagName === 'FIELDSET') el.disabled = !on; };
+  function sync() {
+    const other = $('forWhom').value === 'Other';
+    grp('otherGroup', other);
+    const married = other && $('marital').value === 'Married';
+    grp('spouseGroup', married); $('spouse').disabled = !married; $('spouse').required = married;
+    grp('relativeGroup', other && $('relation').value === 'Other');
+  }
+  ['forWhom', 'relation', 'marital'].forEach(id => $(id).addEventListener('change', sync));
+  $('appointmentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    $('successMsg').classList.remove('d-none'); $('successMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    e.target.reset(); sync();
+  });
+</script>
+</body>
+</html>

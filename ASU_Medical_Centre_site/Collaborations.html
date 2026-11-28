@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" class="3xl:tw-text-[18px] 4xl:tw-text-[24px]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Research Collaboration | ASU Medical Centre</title>
+  <!-- Bootstrap 5 (components, grid, forms, modal) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Tailwind (utility classes, all prefixed tw-) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw-config.js"></script>
+</head>
+<body data-page="collab" class="tw-bg-white">
+
+<main class="tw-bg-asu-soft tw-pb-14">
+  <div data-page-title="Research Collaboration" data-text="ASU Medical Center invites researchers and institutions to collaborate on innovative healthcare projects. Tell us about yourself and your idea."></div>
+  <div class="tw-mx-auto tw-w-full tw-max-w-[46rem] 3xl:tw-max-w-[58rem] tw-px-3 sm:tw-px-6">
+    <div class="tw-rounded-xl tw-bg-white tw-p-4 sm:tw-p-8 tw-shadow-[0_2px_8px_rgba(0,0,0,.08)]">
+      <h2 class="tw-mb-4 tw-text-2xl tw-font-bold tw-text-asu-deep">Collaboration Request Form</h2>
+      <div id="successMessage" class="alert alert-success d-none tw-mb-4 tw-text-center" role="status">Thank you! Your collaboration request has been submitted successfully.</div>
+      <form id="collabForm" data-asu-form autocomplete="off">
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label" for="type">Are you an Individual or Institution? <span class="tw-text-red-600">*</span></label><select class="form-select" id="type" name="type" required ><option value="">Select</option><option>Individual</option><option>Institution</option></select></div>
+
+          <fieldset id="institutionFields" class="col-12 d-none" disabled>
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="institutionName">Institution Name <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="institutionName" name="institutionName" required ></div>
+              <div class="col-md-6"><label class="form-label" for="institutionEmail">Institution Email Address <span class="tw-text-red-600">*</span></label><input type="email" class="form-control" id="institutionEmail" name="institutionEmail" required ></div>
+              <div class="col-md-6"><label class="form-label" for="institutionPOBox">PO Box <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="institutionPOBox" name="institutionPOBox" required ></div>
+              <div class="col-md-6"><label class="form-label" for="headPhone">Head/Representative's Phone Number <span class="tw-text-red-600">*</span></label><input type="tel" class="form-control" id="headPhone" name="headPhone" required inputmode="tel" pattern="\+?[0-9]{10,15}" title="10 to 15 digits, optionally starting with +"></div>
+              <div class="col-md-6"><label class="form-label" for="headEmail">Head/Representative's Email Address <span class="tw-text-red-600">*</span></label><input type="email" class="form-control" id="headEmail" name="headEmail" required ></div>
+              <div class="col-12"><label class="form-label" for="institutionAddress">Institution Address <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="institutionAddress" name="institutionAddress" required ></div>
+            </div>
+          </fieldset>
+
+          <fieldset id="individualFields" class="col-12 d-none" disabled>
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="individualName">Name (with title e.g. Mal, Mr, Professor, Dr etc) <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="individualName" name="individualName" required ></div>
+              <div class="col-md-6"><label class="form-label" for="individualPhone">Phone Number <span class="tw-text-red-600">*</span></label><input type="tel" class="form-control" id="individualPhone" name="individualPhone" required inputmode="tel" pattern="\+?[0-9]{10,15}" title="10 to 15 digits, optionally starting with +"></div>
+              <div class="col-md-6"><label class="form-label" for="individualEmail">Email Address <span class="tw-text-red-600">*</span></label><input type="email" class="form-control" id="individualEmail" name="individualEmail" required ></div>
+              <div class="col-md-6"><label class="form-label" for="placeOfWork">Place of Work <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="placeOfWork" name="placeOfWork" required ></div>
+              <div class="col-md-6"><label class="form-label" for="rankPosition">Rank/Position/Title <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="rankPosition" name="rankPosition" required ></div>
+              <div class="col-md-6"><label class="form-label" for="fieldOfWork">Field of Work/Study <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="fieldOfWork" name="fieldOfWork" required ></div>
+              <div class="col-md-6"><label class="form-label" for="staffID">Staff ID Number <span class="tw-text-red-600">*</span></label><input type="text" class="form-control" id="staffID" name="staffID" required ></div>
+              <div class="col-md-6"><label class="form-label" for="supervisorEmail">Supervisor/Head's Email Address <span class="tw-text-red-600">*</span></label><input type="email" class="form-control" id="supervisorEmail" name="supervisorEmail" required ></div>
+              <div class="col-md-6"><label class="form-label" for="supervisorPhone">Supervisor/Head's Phone Number <span class="tw-text-red-600">*</span></label><input type="tel" class="form-control" id="supervisorPhone" name="supervisorPhone" required inputmode="tel" pattern="\+?[0-9]{10,15}" title="10 to 15 digits, optionally starting with +"></div>
+            </div>
+          </fieldset>
+
+          <div class="col-12"><label class="form-label" for="collaborationDetails">Explain the collaboration you would like to have <span class="tw-text-red-600">*</span></label><textarea class="form-control" id="collaborationDetails" name="collaborationDetails" rows="5" placeholder="" required></textarea></div>
+          <div class="col-12 tw-flex tw-flex-wrap tw-items-center tw-gap-3 tw-pt-2">
+            <button type="button" class="tw-max-w-full tw-rounded-full tw-border-0 tw-bg-slate-500 tw-px-7 tw-py-3 tw-font-semibold tw-text-white tw-transition-colors hover:tw-bg-slate-700" onclick="history.back()">Go Back</button>
+            <button type="submit" class="tw-max-w-full tw-rounded-full tw-border-0 tw-bg-asu-accent tw-px-7 tw-py-3 tw-font-semibold tw-text-white tw-transition-colors hover:tw-bg-asu-deep">Submit Collaboration Request</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+  const $ = (id) => document.getElementById(id);
+  const sync = () => {
+    const t = $('type').value;
+    $('institutionFields').classList.toggle('d-none', t !== 'Institution'); $('institutionFields').disabled = t !== 'Institution';
+    $('individualFields').classList.toggle('d-none', t !== 'Individual'); $('individualFields').disabled = t !== 'Individual';
+  };
+  $('type').addEventListener('change', sync);
+  $('collabForm').addEventListener('submit', (e) => {
+    e.preventDefault(); e.target.reset(); sync();
+    const m = $('successMessage'); m.classList.remove('d-none'); m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => m.classList.add('d-none'), 6000);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" class="3xl:tw-text-[18px] 4xl:tw-text-[24px]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Top Staff | ASU Medical Centre</title>
+  <!-- Bootstrap 5 (components, grid, forms, modal) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Tailwind (utility classes, all prefixed tw-) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw-config.js"></script>
+</head>
+<body data-page="staff" class="tw-bg-white">
+
+<main class="tw-pb-4">
+  <div data-page-title="Top Staff" data-text="Meet some of the doctors, nurses, laboratory scientists and professors at ASU Medical Center, including some visiting consultants."></div>
+  <section class="tw-mx-auto tw-w-full tw-max-w-[82rem] 3xl:tw-max-w-[100rem] tw-px-4 sm:tw-px-6 tw-pt-4">
+    <div class="tw-mb-8 tw-flex tw-flex-col md:tw-flex-row md:tw-items-center tw-justify-between tw-gap-4">
+      <div id="staff-filters" class="tw-flex tw-flex-wrap tw-justify-center md:tw-justify-start tw-gap-2" role="group" aria-label="Filter staff by role"></div>
+      <div class="md:tw-w-72">
+        <label for="staffSearch" class="visually-hidden">Search staff</label>
+        <input type="search" id="staffSearch" class="form-control tw-rounded-full tw-border-[#b3c6e0] tw-px-4" placeholder="Search name or department">
+      </div>
+    </div>
+    <div id="staff-grid" class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 lg:tw-grid-cols-3 2xl:tw-grid-cols-4 tw-gap-6 tw-pb-6"></div>
+    <p id="staff-empty" class="d-none tw-py-10 tw-text-center tw-text-slate-500">No staff match your search.</p>
+    <div class="tw-mt-6 tw-rounded-2xl tw-bg-asu-sky tw-p-6 tw-text-center">
+      <h2 class="tw-mb-2 tw-text-xl tw-font-bold tw-text-asu-deep">Want to join them?</h2>
+      <p class="tw-mb-4 tw-text-asu-deep">We are hiring doctors, nurses, laboratory scientists and more.</p>
+      <a href="Jobs.html" class="tw-inline-block tw-rounded-full tw-bg-asu-accent tw-px-6 tw-py-3 tw-font-semibold tw-text-white tw-no-underline hover:tw-bg-asu-deep">View job applications</a>
+    </div>
+  </section>
+</main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+  const grid = document.getElementById('staff-grid'), filters = document.getElementById('staff-filters'), search = document.getElementById('staffSearch'), empty = document.getElementById('staff-empty');
+  grid.innerHTML = STAFF.map(staffCardHTML).join('');
+  const labels = { All: 'All', Doctor: 'Doctors', Nurse: 'Nurses', 'Lab Scientist': 'Lab Scientists', Professor: 'Professors' };
+  const pill = 'tw-rounded-full tw-border-2 tw-border-asu-accent tw-bg-white tw-px-4 tw-py-1.5 tw-text-sm tw-font-semibold tw-text-asu-accent tw-transition-colors hover:tw-bg-asu-ice [&.active]:tw-bg-asu-accent [&.active]:tw-text-white';
+  let group = 'All';
+  filters.innerHTML = ['All', ...STAFF_GROUPS].map(g => `<button type="button" data-group="${g}" class="${pill}${g === 'All' ? ' active' : ''}">${labels[g]} <span class="tw-opacity-70">(${g === 'All' ? STAFF.length : STAFF.filter(s => s.group === g).length})</span></button>`).join('');
+  const apply = () => {
+    const q = search.value.trim().toLowerCase(); let n = 0;
+    grid.querySelectorAll('.staff-card').forEach(c => {
+      const show = (group === 'All' || c.dataset.group === group) && (!q || c.dataset.search.includes(q));
+      c.classList.toggle('d-none', !show); if (show) n++;
+    });
+    empty.classList.toggle('d-none', n > 0);
+  };
+  filters.addEventListener('click', (e) => { const b = e.target.closest('button[data-group]'); if (!b) return; group = b.dataset.group; filters.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b)); apply(); });
+  search.addEventListener('input', apply);
+</script>
+</body>
+</html>

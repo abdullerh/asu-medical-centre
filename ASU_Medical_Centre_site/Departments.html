@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="3xl:tw-text-[18px] 4xl:tw-text-[24px]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Departments | ASU Medical Centre</title>
+  <!-- Bootstrap 5 (components, grid, forms, modal) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Tailwind (utility classes, all prefixed tw-) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw-config.js"></script>
+</head>
+<body data-page="departments" class="tw-bg-white">
+
+<main>
+  <div data-page-title="Departments" data-text="We have many important departments working at this hospital. Pick one to see what it does and which service it provides."></div>
+  <section class="tw-px-3 sm:tw-px-6 tw-pt-4">
+    <div class="tw-mx-auto tw-max-w-7xl 3xl:tw-max-w-[100rem] tw-rounded-2xl tw-bg-white tw-p-4 sm:tw-p-6 md:tw-p-10 tw-shadow-xl">
+      <div class="tw-grid tw-grid-cols-1 lg:tw-grid-cols-3 tw-gap-6 lg:tw-gap-8">
+        <div class="lg:tw-col-span-1 tw-min-w-0">
+          <h2 class="tw-mb-3 tw-border-b tw-pb-2 tw-text-xl tw-font-semibold tw-text-gray-700">Medical Departments</h2>
+          <div id="dept-tabs" role="tablist" aria-orientation="vertical" class="tw-flex lg:tw-flex-col tw-gap-2 tw-overflow-x-auto lg:tw-overflow-x-visible lg:tw-overflow-y-auto lg:tw-max-h-[32rem] tw-pb-2 lg:tw-pr-2"></div>
+        </div>
+        <div id="dept-panels" class="tab-content lg:tw-col-span-2 tw-min-w-0"></div>
+      </div>
+    </div>
+  </section>
+</main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+  const tabs = document.getElementById('dept-tabs'), panels = document.getElementById('dept-panels');
+  const tabCls = 'tw-flex tw-shrink-0 lg:tw-shrink tw-items-center tw-gap-3 tw-whitespace-nowrap lg:tw-whitespace-normal tw-rounded-lg tw-border-0 tw-bg-transparent tw-p-3 sm:tw-p-4 tw-text-left tw-text-gray-700 tw-transition-colors hover:tw-bg-gray-50 hover:tw-text-[#1e40af] [&.active]:tw-bg-blue-50 [&.active]:tw-font-semibold [&.active]:tw-text-[#1e40af]';
+  tabs.innerHTML = DEPARTMENTS.map((d, i) => `
+    <button type="button" id="tab-${d.id}" role="tab" data-bs-toggle="pill" data-bs-target="#panel-${d.id}" aria-controls="panel-${d.id}" aria-selected="${i === 0}" class="${tabCls}${i === 0 ? ' active' : ''}">
+      <i class="fa-solid ${d.icon} tw-w-5 tw-text-center"></i><span>${esc(d.name)}</span>
+    </button>`).join('');
+  panels.innerHTML = DEPARTMENTS.map((d, i) => {
+    const tile = `
+      <div class="tw-relative tw-aspect-square tw-w-full tw-max-w-xs md:tw-max-w-none tw-overflow-hidden tw-rounded-lg tw-bg-gradient-to-br tw-from-[${d.accent}] tw-to-[${d.accent}]/60 tw-shadow-lg">
+        ${d.photo ? `<img src="assets/img/departments/${d.photo}" alt="${esc(d.name)}" loading="lazy" class="tw-absolute tw-inset-0 tw-h-full tw-w-full tw-object-cover">` : ''}
+        <div class="tw-absolute tw-inset-0 tw-flex tw-flex-col tw-items-center tw-justify-center tw-gap-3 tw-p-3 tw-text-center tw-text-white ${d.photo ? 'tw-bg-black/40' : ''}">
+          <i class="fa-solid ${d.icon} tw-text-5xl"></i><span class="tw-font-bold">${esc(d.service)}</span>
+        </div>
+      </div>`;
+    const cta = d.cta || { label: 'Book an appointment', href: 'Appointment.html?department=' + encodeURIComponent(d.name) };
+    return `
+    <div id="panel-${d.id}" role="tabpanel" aria-labelledby="tab-${d.id}" class="tab-pane fade${i === 0 ? ' show active' : ''}">
+      <div class="tw-border-l-4 tw-border-[#1e40af] tw-pl-4 sm:tw-pl-6">
+        <h3 class="tw-mb-2 tw-text-2xl sm:tw-text-3xl tw-font-bold tw-text-gray-900">${esc(d.name)}</h3>
+        <a href="Services.html#${d.id}" class="tw-mb-4 tw-inline-block tw-rounded-full tw-bg-asu-ice tw-px-3 tw-py-1 tw-text-sm tw-font-semibold tw-text-asu-deep tw-no-underline hover:tw-bg-asu-sky"><i class="fa-solid ${d.icon}"></i> Service: ${esc(d.service)}</a>
+        <div class="tw-flex tw-flex-col md:tw-flex-row tw-gap-6">
+          <div class="md:tw-w-2/3">
+            ${d.about.map(p => `<p class="tw-mb-4 tw-text-gray-600">${esc(p)}</p>`).join('')}
+            <ul class="tw-mb-5 tw-list-inside tw-list-disc tw-space-y-1 tw-p-0 tw-text-gray-600">${d.offers.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+            <a href="${cta.href}" class="tw-inline-block tw-rounded-full tw-bg-asu-accent tw-px-5 tw-py-2.5 tw-font-semibold tw-text-white tw-no-underline hover:tw-bg-asu-deep">${cta.label}</a>
+          </div>
+          <div class="md:tw-w-1/3 tw-flex tw-justify-center tw-items-start">${tile}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const openFromHash = () => { const id = location.hash.slice(1); const b = document.getElementById('tab-' + id); if (b) bootstrap.Tab.getOrCreateInstance(b).show(); };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  tabs.addEventListener('shown.bs.tab', (e) => { history.replaceState(null, '', '#' + e.target.id.replace('tab-', '')); e.target.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+</script>
+</body>
+</html>
